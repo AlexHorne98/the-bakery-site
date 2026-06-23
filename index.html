@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Bakery</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --fg: #111111;
+    --muted: #888888;
+    --border: #e5e5e5;
+    --accent: #111111;
+    --link: #111111;
+    --hover: #555555;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 80px 24px 120px;
+  }
+
+  /* NAV */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 80px;
+  }
+  .nav-brand {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--fg);
+  }
+  .nav-links {
+    display: flex;
+    gap: 24px;
+  }
+  .nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--fg);
+  }
+
+  /* SECTIONS */
+  section {
+    display: none;
+  }
+  section.active {
+    display: block;
+  }
+
+  /* HOME */
+  .home-header {
+    margin-bottom: 64px;
+  }
+  .home-header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  .home-header p {
+    color: var(--muted);
+    font-size: 15px;
+    max-width: 420px;
+  }
+
+  /* PROJECT LIST */
+  .project-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .project-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--fg);
+    transition: opacity 0.15s;
+    gap: 16px;
+  }
+  .project-item:first-child {
+    border-top: 1px solid var(--border);
+  }
+  .project-item:hover {
+    opacity: 0.6;
+  }
+  .project-item-left {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .project-name {
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .project-desc {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .project-meta {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* SECTION TITLE */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  /* ABOUT */
+  .about-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .about-content p {
+    color: var(--fg);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  .about-content p.muted {
+    color: var(--muted);
+  }
+
+  /* CONTACT */
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .contact-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-item:first-child {
+    border-top: 1px solid var(--border);
+  }
+  .contact-label {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .contact-value {
+    font-size: 14px;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .contact-value:hover {
+    color: var(--muted);
+  }
+
+  /* INSTAGRAM */
+  .instagram-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 8px;
+  }
+  .ig-wrapper behold-widget,
+  #ig-grid behold-widget {
+    --behold-image-aspect-ratio: 4/5;
+  }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="#" onclick="showSection('home'); return false;">The Bakery</a>
+  <div class="nav-links">
+    <a href="#" onclick="showSection('home'); return false;" id="nav-home" class="active">Work</a>
+    <a href="#" onclick="showSection('cycling'); return false;" id="nav-cycling">Cycling</a>
+    <a href="#" onclick="showSection('about'); return false;" id="nav-about">About</a>
+    <a href="#" onclick="showSection('contact'); return false;" id="nav-contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HOME / WORK -->
+<section id="home" class="active">
+  <div class="home-header">
+    <h1>Cameron Horne</h1>
+    <p>Product design researcher, builder, cyclist. Based in New York City.</p>
+  </div>
+
+  <div class="section-label">Projects</div>
+
+  <div class="project-list">
+    <!-- Projects will be added here -->
+    <p style="color: var(--muted); font-size: 14px; padding: 18px 0; border-top: 1px solid var(--border);">More coming soon.</p>
+  </div>
+</section>
+
+<!-- CYCLING -->
+<section id="cycling">
+  <div class="section-label">Cycling</div>
+  <div class="instagram-note" style="margin-bottom: 32px; margin-top: 0;">
+    Cyclist based in New York City.<br>
+    Follow along on Instagram.
+  </div>
+  <div id="ig-grid">
+    <behold-widget feed-id="f32Fjzm5fmSXsTjvsCOZ"></behold-widget>
+    <script>
+      (() => {
+        const d=document,s=d.createElement("script");s.type="module";
+        s.src="https://w.behold.so/widget.js";d.head.append(s);
+      })();
+    </script>
+  </div>
+  <p class="instagram-note">
+    <a href="https://instagram.com/cam.toast" target="_blank">@cam.toast</a> on Instagram
+  </p>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About</div>
+  <div class="about-content">
+    <p>I'm Cameron — a product design researcher based in NYC, originally from Sydney. I work on understanding how people think, make decisions, and interact with products.</p>
+    <p>This site is a place to collect things I'm building — tools, experiments, ideas that got finished enough to share.</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <div class="contact-list">
+    <div class="contact-item">
+      <span class="contact-label">Email</span>
+      <a class="contact-value" href="mailto:cam@horyzon.co">cam@horyzon.co</a>
+    </div>
+    <div class="contact-item">
+      <span class="contact-label">Instagram</span>
+      <a class="contact-value" href="https://instagram.com/cam.toast" target="_blank">@cam.toast</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.getElementById('nav-' + id).classList.add('active');
+  }
+</script>
+
+</body>
+</html>
